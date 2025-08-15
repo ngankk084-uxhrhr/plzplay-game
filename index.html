@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Đập Chuột</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🎯 Game Đập Chuột</h1>
+            <div class="stats">
+                <div class="score">Điểm: <span id="score">0</span></div>
+                <div class="level">Level: <span id="level">1</span></div>
+                <div class="coins">Xu: <span id="coins">0</span></div>
+                <div class="combo">Combo: <span id="combo">0</span></div>
+            </div>
+        </div>
+
+        <div class="game-board">
+            <div class="hole" data-hole="1">
+                <div class="animal" id="animal-1"></div>
+                <div class="hole-number">7</div>
+            </div>
+            <div class="hole" data-hole="2">
+                <div class="animal" id="animal-2"></div>
+                <div class="hole-number">8</div>
+            </div>
+            <div class="hole" data-hole="3">
+                <div class="animal" id="animal-3"></div>
+                <div class="hole-number">9</div>
+            </div>
+            <div class="hole" data-hole="4">
+                <div class="animal" id="animal-4"></div>
+                <div class="hole-number">4</div>
+            </div>
+            <div class="hole" data-hole="5">
+                <div class="animal" id="animal-5"></div>
+                <div class="hole-number">5</div>
+            </div>
+            <div class="hole" data-hole="6">
+                <div class="animal" id="animal-6"></div>
+                <div class="hole-number">6</div>
+            </div>
+            <div class="hole" data-hole="7">
+                <div class="animal" id="animal-7"></div>
+                <div class="hole-number">1</div>
+            </div>
+            <div class="hole" data-hole="8">
+                <div class="animal" id="animal-8"></div>
+                <div class="hole-number">2</div>
+            </div>
+            <div class="hole" data-hole="9">
+                <div class="animal" id="animal-9"></div>
+                <div class="hole-number">3</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn">Bắt đầu game</button>
+            <button id="shop-btn">Cửa hàng</button>
+            <button id="settings-btn">Cài đặt</button>
+        </div>
+
+        <div class="instructions">
+            <p>Sử dụng phím số theo vị trí: 7-8-9 (hàng trên), 4-5-6 (hàng giữa), 1-2-3 (hàng dưới)!</p>
+        </div>
+    </div>
+
+    <div class="shop-modal" id="shop-modal">
+        <div class="shop-content">
+            <div class="shop-tabs">
+                <button class="shop-tab active" data-tab="skins">🐭 Skin</button>
+                <button class="shop-tab" data-tab="powerups">⚡ Power-up</button>
+                <button class="shop-tab" data-tab="effects">✨ Hiệu ứng</button>
+                <button class="shop-tab" data-tab="backgrounds">🎨 Nền</button>
+                <button class="shop-tab" data-tab="achievements">🏆 Thành tựu</button>
+            </div>
+            <div class="shop-section" id="skins-section">
+                <h2>🏪 Cửa hàng Skin</h2>
+                <div class="shop-items" id="skins-items"></div>
+            </div>
+            <div class="shop-section hidden" id="powerups-section">
+                <h2>⚡ Power-ups</h2>
+                <div class="shop-items" id="powerups-items"></div>
+                <div class="active-powerups">
+                    <h3>🔥 Power-ups đang hoạt động:</h3>
+                    <div id="active-powerups-list"></div>
+                </div>
+            </div>
+            <div class="shop-section hidden" id="effects-section">
+                <h2>✨ Hiệu ứng đặc biệt</h2>
+                <div class="shop-items" id="effects-items"></div>
+            </div>
+            <div class="shop-section hidden" id="backgrounds-section">
+                <h2>🎨 Nền game</h2>
+                <div class="shop-items" id="backgrounds-items"></div>
+            </div>
+            <div class="shop-section hidden" id="achievements-section">
+                <h2>🏆 Thành tựu</h2>
+                <div class="achievements-list" id="achievements-list"></div>
+            </div>
+            <button id="close-shop">Đóng</button>
+        </div>
+    </div>
+
+    <div class="settings-modal" id="settings-modal">
+        <div class="settings-content">
+            <h2>⚙️ Cài đặt</h2>
+            <div class="setting-group">
+                <h3>🔊 Âm thanh</h3>
+                <div class="setting-item">
+                    <label>Âm lượng chung:</label>
+                    <input type="range" id="master-volume" min="0" max="100" value="50">
+                    <span id="master-volume-value">50%</span>
+                </div>
+                <div class="setting-item">
+                    <label>Loại âm thanh đập:</label>
+                    <select id="hit-sound-type">
+                        <option value="beep">Tít tít (Beep)</option>
+                        <option value="pop">Pop</option>
+                        <option value="ding">Ding</option>
+                        <option value="click">Click</option>
+                        <option value="punch">Punch</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Âm thanh nền:</label>
+                    <select id="background-music">
+                        <option value="none">Không có</option>
+                        <option value="peaceful">Nhẹ nhàng</option>
+                        <option value="upbeat">Sôi động</option>
+                        <option value="retro">Retro Game</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Âm thanh động vật:</label>
+                    <input type="checkbox" id="animal-sounds" />
+                    <span>Bật tiếng kêu của từng con vật</span>
+                </div>
+            </div>
+            <div class="setting-group">
+                <h3>🎯 Gameplay</h3>
+                <div class="setting-item">
+                    <label>Level bắt đầu:</label>
+                    <input type="number" id="start-level" min="1" max="1000" value="1">
+                </div>
+                <div class="setting-item">
+                    <label>Tốc độ game:</label>
+                    <select id="game-speed">
+                        <option value="slow">Chậm</option>
+                        <option value="normal" selected>Bình thường</option>
+                        <option value="fast">Nhanh</option>
+                        <option value="insane">Cực nhanh</option>
+                    </select>
+                </div>
+            </div>
+            <div class="setting-buttons">
+                <button id="test-sound">Test âm thanh</button>
+                <button id="reset-settings">Reset mặc định</button>
+                <button id="close-settings">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
